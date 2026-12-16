@@ -7,7 +7,7 @@ A modern personal wall and social feed built with **Next.js App Router**, **Reac
 - **Rich composer** — share an optional caption with up to 4 photos or videos. Images are resized in the browser, uploaded in parallel to Supabase Storage, and served with long-lived cache headers.
 - **Live feed** — posts, reactions, comments, and comment likes sync in real time through Supabase Realtime.
 - **Persistent interactions** — likes, reposts, saves, comments, and comment likes are stored in Supabase with optimistic UI and rollback on failure.
-- **Sorted tabs** — Liked and Reposts tabs show the most recently liked or reposted content first.
+- **Sorted tabs** — Liked and Reposts tabs are sorted by post time, newest first, matching the timestamps shown on cards.
 - **Media viewer** — open feed images and the Images tab in a Twitter-style lightbox with previous/next controls, keyboard arrows, Escape/backdrop close, and scroll lock.
 - **Threaded comments** — compact latest-comment previews outside the thread, full threads inside, and persisted likes on comments.
 - **Editable profile** — name, bio, work, networks, city, and a square photo cropper with drag, pinch/scroll scaling, and zoom buttons. The profile is saved in Supabase and mirrored locally, so deployments and browsers load the same profile; editing the name updates earlier posts, comments, and interactions.

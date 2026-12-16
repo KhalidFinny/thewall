@@ -64,15 +64,17 @@ export function WallScreen({ initialPosts, initialError }: WallScreenProps) {
 		);
 	}
 
-	const postsById = new Map(posts.map((post) => [post.id, post]));
-	const likedPosts = interactions.liked.flatMap((id) => {
-		const post = postsById.get(id);
-		return post ? [post] : [];
-	});
-	const repostedPosts = interactions.reposted.flatMap((id) => {
-		const post = postsById.get(id);
-		return post ? [post] : [];
-	});
+	const sortNewestPosts = (list: Post[]) =>
+		[...list].sort(
+			(a, b) =>
+				new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
+		);
+	const likedPosts = sortNewestPosts(
+		posts.filter((post) => interactions.liked.includes(post.id)),
+	);
+	const repostedPosts = sortNewestPosts(
+		posts.filter((post) => interactions.reposted.includes(post.id)),
+	);
 
 	return (
 		<div className="min-h-screen bg-background">

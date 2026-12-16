@@ -1,0 +1,56 @@
+@import "tailwindcss";
+@import "./theme.css";
+
+@layer base {
+	html {
+		background-color: var(--background);
+		scroll-behavior: smooth;
+		scrollbar-gutter: stable;
+	}
+
+	* {
+		@apply border-border outline-ring/50;
+	}
+
+	body {
+		@apply bg-background font-sans text-foreground;
+	}
+}
+
+@keyframes wall-card-in {
+	from {
+		opacity: 0;
+		transform: translateY(4px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes wall-toast-in {
+	from {
+		opacity: 0;
+		transform: translateY(8px) scale(0.98);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.wall-card-enter {
+		animation: wall-card-in 180ms ease-out both;
+	}
+
+	.wall-toast-enter {
+		animation: wall-toast-in 180ms ease-out both;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}

@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+.vercel
+.env*
+!.env.example
+docs/
+HANDOFF.md
+PROGRESS.md
+.amp/
+*.tsbuildinfo
+*.log
+.DS_Store

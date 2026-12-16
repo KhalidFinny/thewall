@@ -24,13 +24,22 @@ export function isValidPostInput(
 	);
 }
 
+function isMediaUrl(url: string): boolean {
+	return (
+		url.startsWith("https://") ||
+		(url.startsWith("/") &&
+			!url.startsWith("//") &&
+			/^\/[A-Za-z0-9._/-]+$/.test(url))
+	);
+}
+
 function isMediaItem(value: unknown): value is PostMedia {
 	return (
 		typeof value === "object" &&
 		value !== null &&
 		"url" in value &&
 		typeof value.url === "string" &&
-		value.url.startsWith("https://") &&
+		isMediaUrl(value.url) &&
 		"type" in value &&
 		(value.type === "image" || value.type === "video")
 	);

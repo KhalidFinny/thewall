@@ -1,3 +1,5 @@
+import { getSupabase } from "./supabase";
+
 export type WallProfile = {
 	name: string;
 	about: string;
@@ -80,4 +82,40 @@ export function initialsFromName(name: string): string {
 	if (parts.length === 0) return "W";
 	if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
 	return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
+export async function fetchWallProfile(): Promise<WallProfile | null> {
+	const { data, error } = await getSupabase()
+		.from("wall_profile")
+		.select("name, about, work, networks, city, following, followers, photo")
+		.eq("id", 1)
+		.maybeSingle();
+
+	if (error) throw new Error(error.message);
+	if (!data) return null;
+
+	return {
+		name: data.name,
+		about: data.about || DEFAULT_PROFILE.about,
+		work: data.work || DEFAULT_PROFILE.work,
+		networks: data.networks || DEFAULT_PROFILE.networks,
+		city: data.city || DEFAULT_PROFILE.city,
+		following: data.following,
+		followers: data.followers,
+		photo: data.photo,
+	};
+}
+
+export async function saveWallProfile(profile: WallProfile) {
+	const { error } = await getSupabase().rpc("save_wall_profile", {
+		profile_name: profile.name,
+		profile_about: profile.about,
+		profile_work: profile.work,
+		profile_networks: profile.networks,
+		profile_city: profile.city,
+		profile_following: profile.following,
+		profile_followers: profile.followers,
+		profile_photo: profile.photo,
+	});
+	if (error) throw new Error(error.message);
 }

@@ -10,7 +10,7 @@ A modern personal wall and social feed built with **Next.js App Router**, **Reac
 - **Sorted tabs** — Liked and Reposts tabs show the most recently liked or reposted content first.
 - **Media viewer** — open feed images and the Images tab in a Twitter-style lightbox with previous/next controls, keyboard arrows, Escape/backdrop close, and scroll lock.
 - **Threaded comments** — compact latest-comment previews outside the thread, full threads inside, and persisted likes on comments.
-- **Editable profile** — name, bio, work, networks, city, and a square photo cropper with drag, pinch/scroll scaling, and zoom buttons. Editing the profile name updates earlier posts, comments, and interactions.
+- **Editable profile** — name, bio, work, networks, city, and a square photo cropper with drag, pinch/scroll scaling, and zoom buttons. The profile is saved in Supabase and mirrored locally, so deployments and browsers load the same profile; editing the name updates earlier posts, comments, and interactions.
 - **Polished UX** — toast notifications for success, warning, and error states, responsive blue theme, reduced-motion support, accessible labels, and smooth transitions.
 
 ## Tech Stack
@@ -66,10 +66,11 @@ Run the SQL files in `supabase/migrations/` in numbered order using the Supabase
 10. `0010_persistent_interactions.sql` — persisted post interactions, comment likes, and RPCs
 11. `0011_rename_profile_identity.sql` — rename profile content and interactions when the profile name changes
 12. `0012_fresh_mockup_feed.sql` — resets the wall and seeds the demo feed, comments, and reactions
+13. `0013_profile_persistence_and_repo_media.sql` — serves demo images from `public/mockup/` and adds the Supabase-backed profile table and RPC
 
 > `0007_mockup_seed.sql` and `0012_fresh_mockup_feed.sql` replace existing wall data. Skip them if you want to keep your own content.
 
-The migrations create the public `wall-media` Storage bucket (20 MB limit, image/video MIME allowlist) and the `post_interactions`, `comment_likes`, `set_post_interaction`, `set_comment_like`, and `rename_wall_profile` database objects.
+The migrations create the public `wall-media` Storage bucket (20 MB limit, image/video MIME allowlist) and the `post_interactions`, `comment_likes`, `wall_profile`, `set_post_interaction`, `set_comment_like`, `save_wall_profile`, and `rename_wall_profile` database objects. Demo feed images ship in `public/mockup/`, so deployments do not depend on the development Supabase bucket.
 
 ### 4. Run locally
 
@@ -117,8 +118,8 @@ supabase/
 
 ## How It Works
 
-- **Profile** — stored locally in `localStorage` (`my-wall/profile/v1`); there is no authentication layer. Posts, comments, and interactions use the profile name as the actor. Renaming the profile calls `rename_wall_profile` to keep earlier content in sync.
-- **Storage** — uploads go to the public Supabase Storage bucket `wall-media` with UUID filenames and insert/select policies only.
+- **Profile** — saved in the single-row `public.wall_profile` table through the `save_wall_profile` RPC and mirrored to `localStorage` (`my-wall/profile/v1`). There is no authentication layer; posts, comments, and interactions use the profile name as the actor. On first load, a local profile with no Supabase row is synced up automatically. Renaming the profile calls `rename_wall_profile` to keep earlier content in sync.
+- **Storage** — demo feed media is served from the repo at `public/mockup/` (relative URLs). User uploads go to the public Supabase Storage bucket `wall-media` with UUID filenames and insert/select policies only.
 - **Database security** — RLS allows public reads and insert-only writes for posts/comments; counters and interaction changes go through security-definer RPC functions. No service-role key belongs in the app.
 - **Realtime** — Supabase Realtime subscriptions keep posts and comment threads updated without refreshing.
 

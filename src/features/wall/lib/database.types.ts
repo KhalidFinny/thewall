@@ -118,6 +118,45 @@ export type Database = {
 				};
 				Relationships: [];
 			};
+			wall_profile: {
+				Row: {
+					id: number;
+					name: string;
+					about: string;
+					work: string;
+					networks: string;
+					city: string;
+					following: number;
+					followers: number;
+					photo: string | null;
+					updated_at: string;
+				};
+				Insert: {
+					id?: number;
+					name: string;
+					about?: string;
+					work?: string;
+					networks?: string;
+					city?: string;
+					following?: number;
+					followers?: number;
+					photo?: string | null;
+					updated_at?: string;
+				};
+				Update: {
+					id?: number;
+					name?: string;
+					about?: string;
+					work?: string;
+					networks?: string;
+					city?: string;
+					following?: number;
+					followers?: number;
+					photo?: string | null;
+					updated_at?: string;
+				};
+				Relationships: [];
+			};
 		};
 		Views: { [_ in never]: never };
 		Functions: {
@@ -142,6 +181,19 @@ export type Database = {
 				Args: {
 					previous_name: string;
 					next_name: string;
+				};
+				Returns: undefined;
+			};
+			save_wall_profile: {
+				Args: {
+					profile_name: string;
+					profile_about: string;
+					profile_work: string;
+					profile_networks: string;
+					profile_city: string;
+					profile_following: number;
+					profile_followers: number;
+					profile_photo: string | null;
 				};
 				Returns: undefined;
 			};

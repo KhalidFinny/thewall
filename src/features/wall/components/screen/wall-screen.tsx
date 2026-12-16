@@ -245,7 +245,7 @@ export function WallScreen({ initialPosts, initialError }: WallScreenProps) {
 						await renameWallProfilePosts(previousName, next.name);
 						renameAuthor(previousName, next.name);
 					}
-					saveProfile(next);
+					await saveProfile(next);
 					toast({
 						variant: "success",
 						title: "Profile updated",

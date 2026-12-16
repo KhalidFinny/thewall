@@ -67,8 +67,9 @@ Run the SQL files in `supabase/migrations/` in numbered order using the Supabase
 11. `0011_rename_profile_identity.sql` — rename profile content and interactions when the profile name changes
 12. `0012_fresh_mockup_feed.sql` — resets the wall and seeds the demo feed, comments, and reactions
 13. `0013_profile_persistence_and_repo_media.sql` — serves demo images from `public/mockup/` and adds the Supabase-backed profile table and RPC
+14. `0014_account_only_mockup_media.sql` — resets the demo feed so all media posts belong to the wall profile account and mock accounts are text-only
 
-> `0007_mockup_seed.sql` and `0012_fresh_mockup_feed.sql` replace existing wall data. Skip them if you want to keep your own content.
+> `0007_mockup_seed.sql`, `0012_fresh_mockup_feed.sql`, and `0014_account_only_mockup_media.sql` replace existing wall data. Skip them if you want to keep your own content.
 
 The migrations create the public `wall-media` Storage bucket (20 MB limit, image/video MIME allowlist) and the `post_interactions`, `comment_likes`, `wall_profile`, `set_post_interaction`, `set_comment_like`, `save_wall_profile`, and `rename_wall_profile` database objects. Demo feed images ship in `public/mockup/`, so deployments do not depend on the development Supabase bucket.
 
